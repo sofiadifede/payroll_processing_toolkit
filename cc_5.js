@@ -48,17 +48,21 @@ function processPayroll(employee) {
     const taxes = calculateTaxes(grossPay);
     const netPay = grossPay - taxes;
 
-    return {
-        name: employee.name,
-        basePay: basePay.toFixed(2),
-        overtimePay: overtimePay.toFixed(2),
-        grossPay: grossPay.toFixed(2),
-        netPay: netPay.toFixed(2)
+return {
+    name: employee.name,
+    basePay: basePay.toFixed(2),
+    overtimePay: overtimePay.toFixed(2),
+    grossPay: grossPay.toFixed(2),
+    netPay: netPay.toFixed(2),
     };
 }
- //Loop employees and display payroll information
- employees.forEach(employee => {
-    const payroll = processPayroll(employee);
-    console.log(payroll);
- });
- 
+
+//Run payroll information
+employees.forEach((employee, index) => {
+  const payroll = processPayroll(employee);
+  console.log(`${index + 1}. ${payroll.name}`);
+    console.log(`   Base Pay:     $${payroll.basePay}`);
+    console.log(`   Overtime Pay: $${payroll.overtimePay}`);
+    console.log(`   Gross Pay:    $${payroll.grossPay}`);
+    console.log(`   Net Pay:      $${payroll.netPay}`);
+    });
